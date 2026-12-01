@@ -116,21 +116,47 @@ function mikuSVG(o = {}) {
   ${cap}
   </svg>`;
 }
-function juradoSVG() {
+// "Apps" enemigas: íconos cuadrados con cara (dibujo propio, sin logos oficiales)
+function appSVG(letters, fill, line, prop, rx = 10) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
-  <rect x="15" y="13" width="50" height="60" rx="3" fill="#bbb" transform="rotate(-7 40 43)"/>
-  <rect x="12" y="8" width="52" height="64" rx="3" fill="#fff" stroke="#222" stroke-width="2.5"/>
-  <path d="M52 8 L64 20 L52 20 Z" fill="#999" stroke="#222" stroke-width="2"/>
-  <path d="M18 52 H56 M18 58 H50 M18 64 H54" stroke="#777" stroke-width="2.4"/>
-  <path d="M20 18 L35 24 M56 18 L43 24" stroke="#111" stroke-width="3.4" stroke-linecap="round"/>
-  <circle cx="29" cy="31" r="7.5" fill="#fff" stroke="#111" stroke-width="2.8"/><circle cx="49" cy="31" r="7.5" fill="#fff" stroke="#111" stroke-width="2.8"/>
-  <path d="M36.5 31 H41.5" stroke="#111" stroke-width="2.8"/>
-  <circle cx="31" cy="32.5" r="3" fill="#111"/><circle cx="47" cy="32.5" r="3" fill="#111"/>
-  <path d="M29 46 Q39 39 49 46" stroke="#111" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-  <path d="M42 53 L52 63 M52 53 L42 63" stroke="#c00" stroke-width="3"/>
-  <path d="M62 74 L76 40" stroke="#c00" stroke-width="5.5" stroke-linecap="round"/><path d="M76 40 L78.5 33" stroke="#111" stroke-width="2.4"/>
+  <path d="M22 62 L22 76 M58 62 L58 76" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+  <path d="M16 78 H28 M52 78 H64" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+  <path d="M10 40 L1 52 M70 40 L79 30" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+  ${prop}
+  <rect x="9" y="6" width="62" height="58" rx="${rx}" fill="${fill}" stroke="${line}" stroke-width="4"/>
+  <text x="40" y="30" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="22" fill="${line}">${letters}</text>
+  <path d="M20 36 L33 41 M60 36 L47 41" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="29" cy="47" r="5.5" fill="#fff"/><circle cx="51" cy="47" r="5.5" fill="#fff"/>
+  <circle cx="30.5" cy="48" r="2.6" fill="#000"/><circle cx="49.5" cy="48" r="2.6" fill="#000"/>
+  <path d="M31 59 Q40 53 49 59" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/>
   </svg>`;
 }
+const APPS = [
+  { key: 'ps', name: 'PHOTOSHOP', lv: 40, max: 55,
+    svg: appSVG('Ps', '#001a30', '#31a8ff', '<circle cx="76" cy="24" r="6" fill="none" stroke="#111" stroke-width="3" stroke-dasharray="3 2"/>'),
+    moves: [
+      { n: 'NO RESPONDE', min: 9, max: 14, acc: 100, w: 3, after: '(la ruedita sigue girando...)' },
+      { n: 'CAPA 1 COPIA 37', min: 10, max: 15, acc: 95, w: 3 },
+      { n: 'SE CERRO SIN GUARDAR', min: 15, max: 21, acc: 80, w: 2, after: '¡Se perdieron 3 horas de trabajo!' },
+      { n: 'FILTRO SEPIA', min: 2, max: 4, acc: 100, w: 1, weak: true },
+    ] },
+  { key: 'ai', name: 'ILLUSTRATOR', lv: 55, max: 65,
+    svg: appSVG('Ai', '#331400', '#ff9a00', '<path d="M74 34 L80 20 L68 20 Z" fill="#111"/>'),
+    moves: [
+      { n: 'PUNTOS DE ANCLA', min: 10, max: 15, acc: 100, w: 3 },
+      { n: 'PLUMA ENREDADA', min: 12, max: 17, acc: 95, w: 3 },
+      { n: 'MESA DE TRABAJO 47', min: 15, max: 20, acc: 85, w: 2, after: '¿Cuál era la versión buena?' },
+      { n: 'CLIP ART', min: 2, max: 4, acc: 100, w: 1, weak: true },
+    ] },
+  { key: 'ca', name: 'CANVA', lv: 99, max: 85,
+    svg: appSVG('Ca', '#1d1340', '#00d1d8', '<path d="M70 30 l3 -8 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 Z" fill="#111"/>', 29),
+    moves: [
+      { n: 'PLANTILLA GENERICA', min: 11, max: 16, acc: 100, w: 3, after: '¡Igual a otras 40 millones!' },
+      { n: 'STICKERS ANIMADOS', min: 12, max: 17, acc: 95, w: 3 },
+      { n: 'LO HAGO YO EN CANVA', min: 18, max: 25, acc: 80, w: 2, after: '¡El cliente dice que lo hizo en 5 minutos!' },
+      { n: 'COMIC SANS', min: 2, max: 4, acc: 100, w: 1, weak: true },
+    ] },
+];
 $('#cMinion').insertAdjacentHTML('afterbegin', minionSVG(true));
 $('#cMiku').insertAdjacentHTML('afterbegin', mikuSVG());
 
@@ -470,8 +496,9 @@ async function pixelSprite(svg, canvas) {
     canvas.style.filter = 'grayscale(1) sepia(1) hue-rotate(40deg) saturate(2.2) brightness(.75)';
   }
 }
+APPS.forEach(ap => { ap.cv = document.createElement('canvas'); ap.cv.width = 52; ap.cv.height = 52; });
 const spritesReady = Promise.all([
-  pixelSprite(juradoSVG(), $('#eSprite')),
+  ...APPS.map(ap => pixelSprite(ap.svg, ap.cv)),
   pixelSprite(mikuSVG(), $('#pSprite')),
   pixelSprite(mikuSVG({ cap: true }), $('#pSprite2')),
 ]).catch(() => {});
@@ -534,14 +561,8 @@ window.addEventListener('keydown', e => {
 });
 
 const P = { hp: 100, max: 100, boost: 1, cheered: false };
-const E = { hp: 120, max: 120 };
-let MOVES = [], BAG = {}, lowTimer = null;
-const EMOVES = [
-  { n: 'PEDIR CAMBIOS', min: 11, max: 17, acc: 100, w: 3 },
-  { n: '¿Y SI AGRANDAMOS EL LOGO?', min: 13, max: 19, acc: 95, w: 3 },
-  { n: 'ENTREGA PARA AYER', min: 19, max: 27, acc: 80, w: 2 },
-  { n: 'COMIC SANS', min: 2, max: 4, acc: 100, w: 1, weak: true },
-];
+const E = { hp: 55, max: 55, app: APPS[0] };
+let MOVES = [], BAG = {}, lowTimer = null, appIdx = 0;
 function setHp(who, v, instant) {
   const o = who === 'p' ? P : E, bar = $(who === 'p' ? '#pHp' : '#eHp');
   const from = o.hp;
@@ -569,8 +590,26 @@ async function hitFx(who) {
 }
 function pickEnemyMove() {
   const pool = [];
-  EMOVES.forEach(m => { const w = m.w + (m.n === 'ENTREGA PARA AYER' && E.hp < E.max * 0.35 ? 3 : 0); for (let i = 0; i < w; i++) pool.push(m); });
+  E.app.moves.forEach(m => { const w = m.w + (m.acc < 90 && E.hp < E.max * 0.35 ? 3 : 0); for (let i = 0; i < w; i++) pool.push(m); });
   return pick(pool);
+}
+function loadApp(i, tired) {
+  appIdx = i; E.app = APPS[i];
+  E.max = tired ? Math.round(E.app.max * 0.75) : E.app.max;
+  setHp('e', E.max, true);
+  $('#eName').textContent = E.app.name;
+  $('#eLv').textContent = ':L' + E.app.lv;
+  $('#eParty').innerHTML = APPS.map((_, k) => `<i class="${k < i ? 'off' : ''}"></i>`).join('');
+  const es = $('#eSprite'), c = es.getContext('2d');
+  c.clearRect(0, 0, es.width, es.height); c.drawImage(E.app.cv, 0, 0);
+  es.style.filter = E.app.cv.style.filter || '';
+  es.classList.remove('faint', 'blinkhit');
+}
+async function sendApp(i, tired) {
+  const es = $('#eSprite');
+  loadApp(i, tired);
+  es.classList.remove('enter'); void es.offsetWidth; es.classList.add('enter'); sfx.pop();
+  await wait(500);
 }
 
 async function chooseAction() {
@@ -590,7 +629,7 @@ async function chooseAction() {
       return { t: 'item', k };
     }
     if (m === 2) return { t: 'cheer' };
-    await gbSay('¡No se puede huir de una defensa de tesis!', 2200);
+    await gbSay('¡No se puede huir del CLIENTE! (ya te mandó 14 audios)', 2600);
   }
 }
 async function playerTurn(a) {
@@ -625,36 +664,39 @@ async function playerTurn(a) {
   }
   if (Math.random() * 100 > mv.acc) { await gbSay('¡Pero falló!', 1500); return; }
   const crit = Math.random() < 0.12;
-  const dmg = Math.round(irand(mv.min, mv.max) * (mv.eff || 1) * P.boost * (crit ? 1.5 : 1));
+  const eff = mv.vs === E.app.key;
+  const dmg = Math.round(irand(mv.min, mv.max) * (eff ? 1.6 : 1) * P.boost * (crit ? 1.5 : 1));
   await hitFx('e');
   setHp('e', E.hp - dmg);
   await wait(500);
   if (crit) await gbSay('¡Un golpe crítico!', 1300);
-  if (mv.eff) await gbSay('¡Es súper efectivo!', 1400);
+  if (eff) await gbSay('¡Es súper efectivo!', 1400);
 }
 async function enemyTurn() {
   const mv = pickEnemyMove();
-  await gbSay(`¡JURADO enemigo usó ${mv.n}!`, 1600);
+  await gbSay(`¡${E.app.name} enemigo usó ${mv.n}!`, 1700);
   if (Math.random() * 100 > mv.acc) { await gbSay('¡Pero falló! 😮‍💨', 1400); return; }
   const dmg = irand(mv.min, mv.max);
   await hitFx('p');
   setHp('p', P.hp - dmg);
   await wait(500);
   if (mv.weak) await gbSay('No es muy efectivo... ¡ella es diseñadora!', 1900);
+  else if (mv.after) await gbSay(mv.after, 1800);
 }
-async function battle(round) {
+// devuelve true si gana todo; false si pierde (para revancha desde la app actual)
+async function battle(startIdx, retry) {
   MOVES = [
-    { n: 'KERNING', min: 15, max: 21, acc: 95, pp: 15, ppMax: 15 },
-    { n: 'PANTONE', min: 15, max: 20, acc: 85, eff: 1.5, pp: 5, ppMax: 5 },
-    { n: 'MOCKUP 3D', min: 28, max: 38, acc: 60, pp: 5, ppMax: 5 },
+    { n: 'KERNING', min: 13, max: 18, acc: 95, pp: 15, ppMax: 15, vs: 'ca' },
+    { n: 'PANTONE', min: 14, max: 19, acc: 90, pp: 10, ppMax: 10, vs: 'ai' },
+    { n: 'MOCKUP 3D', min: 22, max: 30, acc: 70, pp: 6, ppMax: 6, vs: 'ps' },
     { n: 'CTRL+Z', heal: 30, acc: 100, pp: 2, ppMax: 2 },
   ];
   BAG = { mate: 2, alf: 1 };
   P.boost = 1; P.cheered = false;
-  E.max = round ? 90 : 120;
-  setHp('p', P.max, true); setHp('e', E.max, true);
+  setHp('p', P.max, true);
+  loadApp(startIdx, retry);
   $('#pName').textContent = 'MARIA LUZ';
-  $$('.gb-sp').forEach(s => s.classList.remove('faint', 'blinkhit'));
+  $$('.gb-sp').forEach(s => s.classList.remove('faint', 'blinkhit', 'enter'));
   $('#pSprite').style.visibility = ''; $('#pSprite2').style.visibility = '';
   $('#gbFade').className = 'gb-fade';
   gbScreen.classList.remove('ready', 'intro');
@@ -664,15 +706,24 @@ async function battle(round) {
   await wait(1000);
   gbScreen.classList.add('ready');
   await wait(1300);
-  await gbSay(round ? '¡El JURADO DE TESIS quiere la revancha! (está cansado...)' : '¡El JURADO DE TESIS te desafía!', 2400);
+  if (retry) await gbSay(`¡Revancha! ${E.app.name} quedó cansado...`, 2200);
+  else {
+    await gbSay('¡EL CLIENTE te desafía!', 2000);
+    await gbSay(`EL CLIENTE envió a ${E.app.name}.`, 1900);
+  }
   await gbSay('¡Adelante, MARIA LUZ!', 1500);
   while (true) {
     await playerTurn(await chooseAction());
     if (E.hp <= 0) {
       sfx.faint(); $('#eSprite').classList.add('faint');
       await wait(800);
-      await gbSay('¡El JURADO DE TESIS se debilitó!', 2200);
-      return true;
+      await gbSay(`¡${E.app.name} enemigo se debilitó!`, 2000);
+      if (appIdx === APPS.length - 1) return true;
+      const nx = APPS[appIdx + 1];
+      await gbSay(`EL CLIENTE va a enviar a ${nx.name}.`, 2000);
+      await sendApp(appIdx + 1, false);
+      await gbSay(`¡EL CLIENTE envió a ${nx.name}!`, 1800);
+      continue;
     }
     await enemyTurn();
     if (P.hp <= 0) {
@@ -694,11 +745,14 @@ async function battleScene() {
   setSong('battle');
   show('#ov-gb');
   await wait(700);
-  let round = 0;
-  while (!(await battle(round++)));
+  let won = await battle(0, false);
+  while (!won) won = await battle(appIdx, true);
   clearInterval(lowTimer); lowTimer = null;
   setSong('main');
   sfx.fanfare();
+  await gbSay('¡Derrotaste al CLIENTE!', 2000);
+  await gbSay('EL CLIENTE: "...¿Me hacés un logo gratis? Es para mi emprendimiento"', 2800);
+  await gbSay('MARIA LUZ: "NO." 💅', 1600);
   await gbSay('¡MARIA LUZ ganó 9999 PTS. EXP.!', 2000);
   await gbSay('¿Qué? ¡MARIA LUZ está evolucionando!', 1800);
   const a = $('#pSprite'), b = $('#pSprite2');

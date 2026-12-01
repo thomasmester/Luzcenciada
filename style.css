@@ -186,6 +186,11 @@ button{font:inherit;cursor:pointer}
 .gb-hp{display:flex;align-items:center;gap:1cqw;font-size:1.9cqw;margin-top:1cqw}
 .gb-hp i{flex:1;height:1.9cqw;border:.45cqw solid #0f380f;border-radius:1cqw;padding:.25cqw;background:#9bbc0f}
 .gb-hp b{display:block;height:100%;width:100%;background:#306230;border-radius:.4cqw;transition:width .8s linear}
+.gb-party{display:flex;gap:1cqw;margin-top:1.2cqw}
+.gb-party i{width:2cqw;height:2cqw;border-radius:50%;border:.4cqw solid #0f380f;background:#306230}
+.gb-party i.off{background:#9bbc0f}
+.gb-esp.enter{animation:enter .5s steps(4)}
+@keyframes enter{from{transform:scale(0)}to{transform:scale(1)}}
 .gb-hpn{text-align:right;font-size:2.2cqw;margin-top:1cqw}
 .gb-sp{position:absolute;image-rendering:pixelated;image-rendering:crisp-edges}
 .gb-esp{right:5%;top:3%;width:30%;transform:translateX(-270%)}
