@@ -164,18 +164,6 @@ $('#cMiku').insertAdjacentHTML('afterbegin', mikuSVG());
 $('#stars').innerHTML = Array.from({ length: 70 }, () =>
   `<i style="left:${rand(0, 100)}%;top:${rand(0, 70)}%;animation-delay:${rand(0, 2)}s;animation-duration:${rand(1, 2.4)}s"></i>`).join('');
 
-const LEAVES = [[150,105,66,'#7be3a1'],[100,135,52,'#ff8fc8'],[200,128,52,'#39c5bb'],[65,200,46,'#b79cff'],[238,195,46,'#ffb38a'],
-  [150,175,56,'#ffe066'],[45,245,30,'#39c5bb'],[262,248,30,'#ff8fc8'],[110,205,40,'#7be3a1'],[192,205,40,'#b79cff']];
-$('#canopy').innerHTML = LEAVES.map(([x, y, r, c], i) =>
-  `<circle class="leaf" cx="${x}" cy="${y}" r="${r}" fill="${c}" style="transition-delay:${i * 0.12}s"/>`).join('');
-
-const FRUITS = [['⭐',150,40],['pball',95,118],['🍌',205,112],['🍥',150,82],['🎨',150,128],['rball',62,195],
-  ['🎓',150,170],['🏎️',240,185],['🎤',108,207],['pball',195,210],['🌸',45,245],['🍜',262,245]];
-$('#fruits').innerHTML = FRUITS.map(([k, x, y]) => {
-  const inner = k === 'pball' ? '<i class="pball"></i>' : k === 'rball' ? '<i class="rball"></i>' : k;
-  return `<div class="fruit" style="left:${x / 3}%;top:${y / 4.2}%"><span style="animation-delay:${rand(0, 1)}s">${inner}</span></div>`;
-}).join('');
-
 $('#flowers').innerHTML = Array.from({ length: 16 }, (_, i) =>
   `<span style="left:${rand(-2, 94)}%;bottom:${rand(1, 13)}cqh;transition-delay:${i * 0.07}s">${pick(['🌷','🌼','🌸','🌻','🌺'])}</span>`).join('');
 
@@ -360,19 +348,6 @@ async function say(who, txt, ms = 1800) {
   b.classList.remove('on');
   await wait(220);
 }
-function spawnNote() {
-  const n = document.createElement('div');
-  n.className = 'note';
-  n.textContent = pick(['♪', '♫', '♬', '♩']);
-  n.style.left = rand(40, 50) + '%';
-  n.style.bottom = `calc(18cqh + ${rand(30, 42)}cqw)`;
-  n.style.setProperty('--dx', rand(5, 30) + 'cqw');
-  n.style.setProperty('--dy', -rand(10, 40) + 'cqw');
-  n.style.setProperty('--r', rand(-40, 40) + 'deg');
-  $('#notes').appendChild(n);
-  setTimeout(() => n.remove(), 1900);
-}
-
 /* =====================================================
    ESCENAS
    ===================================================== */
@@ -412,56 +387,15 @@ async function glitchScene() {
   stage.classList.remove('glitching');
 }
 
-// 3. El mundo: el minion (vos) y Miku (ella) plantan la semilla
-async function worldScene() {
+// 3. El mundo (de fondo para el resto)
+function showWorld() {
   document.title = '🎓 ¡Licenciada!';
   sndBtn.classList.add('show');
   if (!actx) hint.classList.add('show');
   musicWanted = true; startMusic();
-  hide('#glitch'); show('#world');
-  const duo = $('#duo'), world = $('#world');
-  await wait(500);
-  duo.classList.add('walk');
-  duo.style.transition = 'transform 3.2s linear';
-  duo.style.transform = 'translateX(5cqw)';
-  await wait(3300);
-  duo.classList.remove('walk');
-  await say('minion', '¡Bello, mi amor! 👋', 1400);
-  await say('miku', '¡Hola, mi minion! ♪', 1400);
-  await say('minion', '¿Sabés qué día es hoy? 🤭', 1700);
-  await say('miku', '¿Día de bananas gratis? 🍌', 1700);
-  $('#cMinion').classList.add('jump'); sfx.sparkle();
-  await say('minion', '¡¡NOOO!! ¡¡HOY TE RECIBISTE, LICENCIADAAA!! 🎓', 2300);
-  $('#cMinion').classList.remove('jump');
-  await say('miku', '¡¡AAAAH SÍ!! 💙', 1400);
-  await say('minion', 'Te traje una semilla para festejar 🌱', 1900);
-  await say('miku', '¡A plantarla! ✨', 1100);
-
-  const seed = $('#seed');
-  seed.classList.add('throw'); sfx.whoosh();
-  await wait(1050);
-  seed.classList.remove('throw'); seed.classList.add('glow'); sfx.sparkle();
-  await say('minion', '¿Y si le cantás? 🥺', 1500);
-  await say('miku', '¡Obvio! ♪', 1100);
-
-  $('#cMiku').classList.add('sing');
-  const nt = setInterval(spawnNote, 200);
-  await wait(1100);
-  seed.classList.add('gone');
-  const tree = $('#treeWrap');
-  tree.classList.add('grow'); world.classList.add('day'); sfx.grow();
-  await wait(2900);
-  tree.classList.add('bloom'); sfx.sparkle();
-  confetti(60, PARTY);
-  await wait(1500);
-  for (const f of $$('.fruit')) { f.classList.add('on'); sfx.pop(); await wait(140); }
-  await wait(500);
-  clearInterval(nt);
-  $('#cMiku').classList.remove('sing');
-  tree.classList.add('sway');
-  await say('minion', 'Ooooooh 🤩', 1300);
-  await say('miku', '¡Es un árbol LICENCIADO! ♪', 1700);
-  await say('minion', 'Y todavía hay más... 😏', 1700);
+  hide('#glitch');
+  $('#world').classList.add('day');
+  show('#world');
 }
 
 /* =====================================================
@@ -780,26 +714,6 @@ async function battleScene() {
   await wait(500);
 }
 
-// 5. Largada de F1 con el 43
-async function f1Scene() {
-  show('#ov-f1');
-  await wait(900);
-  const cols = $$('#lights .col');
-  for (const c of cols) { c.classList.add('on'); sfx.beep(false); await wait(650); }
-  await wait(rand(600, 1100));
-  cols.forEach(c => c.classList.remove('on'));
-  sfx.beep(true);
-  $('#f1Go').classList.add('on');
-  await wait(300);
-  $('#car').classList.add('zoom'); sfx.zoom();
-  await wait(1400);
-  $('#radio').classList.add('on');
-  await type($('#radioText'), '“Box, box... Luz: P1 en la facultad. ¡Sos LICENCIADA! Increíble trabajo, increíble.” 🇦🇷🏆', 34);
-  await wait(2000);
-  hide('#ov-f1');
-  await wait(400);
-}
-
 // 6. Jutsu: clones de sombra (de minions)
 async function clonesScene() {
   show('#ov-clones');
@@ -899,8 +813,12 @@ async function fontScene() {
 
 // 10. Final
 async function finale() {
+  const duo = $('#duo');
   $('#world').classList.add('finale');
-  $('#duo').classList.add('wave');
+  duo.classList.add('walk');
+  duo.style.transition = 'transform 3s linear';
+  duo.style.transform = 'translateX(26cqw)';
+  setTimeout(() => { duo.classList.remove('walk'); duo.classList.add('wave'); }, 3000);
   $('#cMiku').classList.add('sing');
   sfx.fanfare();
   confetti(120, PARTY);
@@ -913,7 +831,8 @@ async function finale() {
   setInterval(() => { if (!document.hidden) confetti(14, PARTY); }, 1500);
   await wait(1500);
   $('#finCard').classList.add('on');
-  const loop = [['minion', '¡Felicidades, Lic! 🎓'], ['miku', '¡Gracias, mi minion! ♪'], ['minion', 'Tulaliloo ti amo! 💛'], ['miku', '¡Yo también te amo! 💙']];
+  await wait(1800);
+  const loop = [['minion', 'Tulaliloo ti amo! 💛'], ['miku', '♪ ♫ ♪']];
   let i = 0;
   while (true) {
     const [who, txt] = loop[i++ % loop.length];
@@ -932,9 +851,8 @@ $('#replay').addEventListener('click', e => {
    RUN
    ===================================================== */
 async function rest() {
-  await worldScene();
+  showWorld();
   await battleScene();
-  await f1Scene();
   await clonesScene();
   await domainScene();
   await riverScene();
@@ -943,8 +861,7 @@ async function rest() {
 }
 
 if (location.hash === '#batalla') {        // atajo para probar la batalla
-  hide('#pay'); show('#world'); musicWanted = true;
-  sndBtn.classList.add('show');
+  hide('#pay'); showWorld();
   battleScene();
 } else if (location.hash === '#otra-vez') {
   history.replaceState(null, '', location.pathname);
