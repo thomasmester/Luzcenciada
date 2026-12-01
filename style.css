@@ -277,6 +277,10 @@ button{font:inherit;cursor:pointer}
 .el-sub{font-size:3.4cqw;letter-spacing:1.6cqw;color:#1a1a1a}
 .el-file{margin-top:10cqw;background:#fff;border:1px solid #ddd5c8;border-radius:2cqw;padding:2.4cqw 3.4cqw;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:3.2cqw;color:#555}
 .el-file b{color:#1a9a4b}
+.el-next{margin-top:9cqw;background:#1a1a1a;color:#f4efe6;border:0;border-radius:10cqw;padding:3.2cqw 9cqw;font-size:4.2cqw;font-weight:600;letter-spacing:.2cqw;opacity:0;transform:translateY(2cqw);transition:opacity .5s,transform .5s;pointer-events:none}
+.el-next.on{opacity:1;transform:none;pointer-events:auto;animation:nudge 1.4s ease-in-out .6s infinite}
+@keyframes nudge{0%,100%{transform:none}50%{transform:translateX(1.2cqw)}}
+.el-next:active{background:#444}
 
 /* =============== FX / UI =============== */
 #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:90}

@@ -806,7 +806,11 @@ async function fontScene() {
   await wait(300);
   undo.innerHTML = '';
   o.classList.add('clean'); sfx.sparkle();
-  await wait(3800);
+  await wait(1800);
+  const next = $('#elNext');
+  next.classList.add('on');
+  await new Promise(res => next.addEventListener('click', e => { e.stopPropagation(); sfx.sel(); res(); }, { once: true }));
+  next.classList.remove('on');
   hide('#ov-font');
   await wait(500);
 }
@@ -832,7 +836,7 @@ async function finale() {
   await wait(1500);
   $('#finCard').classList.add('on');
   await wait(1800);
-  const loop = [['minion', 'Tulaliloo ti amo! 💛'], ['miku', '♪ ♫ ♪']];
+  const loop = [['minion', '¡Papoi! 💛'], ['miku', '♪ ♫ ♪']];
   let i = 0;
   while (true) {
     const [who, txt] = loop[i++ % loop.length];
@@ -860,7 +864,7 @@ async function rest() {
   await finale();
 }
 
-if (location.hash === '#clones') { hide('#pay'); showWorld(); clonesScene(); } else if (location.hash === '#batalla') {        // atajo para probar la batalla
+if (location.hash === '#final') { hide('#pay'); showWorld(); (async () => { await fontScene(); await finale(); })(); } else if (location.hash === '#clones') { hide('#pay'); showWorld(); clonesScene(); } else if (location.hash === '#batalla') {        // atajo para probar la batalla
   hide('#pay'); showWorld();
   battleScene();
 } else if (location.hash === '#otra-vez') {
