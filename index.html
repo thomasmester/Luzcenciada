@@ -122,22 +122,49 @@
     </div>
     <div class="fin-card" id="finCard">
       <p>Mi amor: tantos años de entregas, trasnoches y mockups... <b>y lo lograste</b>. Estoy re orgulloso de vos. ¡Te amo! 💛</p>
-      <p class="sign">— Tu novio (y su minion)</p>
+      <p class="sign">— Tu minion 💛</p>
       <div class="fin-btns"><button id="replay">↺ Otra vez</button></div>
     </div>
   </section>
 
   <!-- ============ OVERLAYS ============ -->
-  <!-- Pokémon-style -->
-  <section id="ov-rpg" class="ov">
-    <div class="rpg-info">
-      <div class="rpg-name"><span id="rpgName">MARIA LUZ</span><span id="rpgLv">Nv.4</span></div>
-      <div class="hp"><span>PS</span><i><b></b></i></div>
+  <!-- Batalla estilo Game Boy (jugable) -->
+  <section id="ov-gb" class="ov">
+    <div class="gb">
+      <div class="gb-bezel">
+        <div class="gb-led"></div>
+        <div class="gb-bez-t">LUZCENCIADA · EDICIÓN LICENCIADA</div>
+        <div class="gb-screen" id="gbScreen">
+          <div class="gb-ebox">
+            <div class="gb-nm">JURADO</div><div class="gb-lv">:L99</div>
+            <div class="gb-hp"><span>PS</span><i><b id="eHp"></b></i></div>
+          </div>
+          <canvas class="gb-sp gb-esp" id="eSprite" width="48" height="48"></canvas>
+          <canvas class="gb-sp gb-psp" id="pSprite" width="40" height="65"></canvas>
+          <canvas class="gb-sp gb-psp gb-psp2" id="pSprite2" width="40" height="65"></canvas>
+          <div class="gb-pbox">
+            <div class="gb-nm" id="pName">MARIA LUZ</div><div class="gb-lv">:L22</div>
+            <div class="gb-hp"><span>PS</span><i><b id="pHp"></b></i></div>
+            <div class="gb-hpn" id="pHpN">100/100</div>
+          </div>
+          <div class="gb-text" id="gbText"><span id="gbMsg"></span><span class="gb-more" id="gbMore">▼</span></div>
+          <div class="gb-menu" id="gbMenu"></div>
+          <div class="gb-fade" id="gbFade"></div>
+        </div>
+      </div>
+      <div class="gb-brand">Game Luz <small>edición licenciada</small></div>
+      <div class="gb-ctrl">
+        <div class="dpad">
+          <button data-k="up" class="du" aria-label="arriba"></button>
+          <button data-k="left" class="dl" aria-label="izquierda"></button>
+          <i class="dc"></i>
+          <button data-k="right" class="dr" aria-label="derecha"></button>
+          <button data-k="down" class="dd" aria-label="abajo"></button>
+        </div>
+        <div class="ab"><button data-k="b" class="bb">B</button><button data-k="a" class="ba">A</button></div>
+      </div>
+      <div class="gb-tip">Tocá las opciones de la pantalla, o usá ✚ y A</div>
     </div>
-    <div class="rpg-rays"></div>
-    <div class="rpg-plat"></div>
-    <div class="rpg-sprite" id="rpgSprite">👩‍🎨</div>
-    <div class="rpg-box"><span id="rpgText"></span><span class="rpg-arrow">▼</span></div>
   </section>
 
   <!-- F1 -->
@@ -188,12 +215,11 @@
     </div>
   </section>
 
-  <!-- River + Paco -->
+  <!-- River -->
   <section id="ov-river" class="ov">
     <div class="band"></div>
     <div class="dale" id="dale">¡DALE<br>CAMPEONA!</div>
     <div class="pill" id="madrid">Más feliz que River en Madrid 2018 🏆</div>
-    <div class="paco" id="paco">🎤 Paco Amoroso ya está afinando para tu fiesta*<small>*no confirmado, pero ojalá 🙏</small></div>
   </section>
 
   <!-- Chiste de diseñadora -->
