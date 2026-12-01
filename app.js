@@ -578,8 +578,8 @@ async function playerTurn(a) {
   if (a.t === 'cheer') {
     if (!P.cheered) {
       P.cheered = true; P.boost = 1.5;
-      await gbSay('Tu MINION grita desde la tribuna:', 1600);
-      await gbSay('"¡BANANAAA! ¡VAMOS MI AMOR, VOS PODÉS!"', 2200);
+      await gbSay('Un MINION grita desde la tribuna:', 1600);
+      await gbSay('"¡BANANAAA! ¡VAMOS LUZ, VOS PODÉS!"', 2200);
       sfx.heal();
       await gbSay('¡El ATAQUE de MARIA LUZ subió mucho!', 1800);
     } else {
@@ -721,14 +721,14 @@ async function clonesScene() {
   $('#jutsu').classList.add('on'); shake(); sfx.boom();
   await wait(900);
   const field = $('#cloneField');
-  const lines = ['¡BANANA!', '¡LICENCIADA!', '¡De veras!', 'Bello!', '¡Kampai!', '¡Dattebayo!', '¡Lic. Luz!', '¡Te amo!'];
+  const lines = ['¡LICENCIADA!', '¡De veras!', '♪ ♫', '¡Dattebayo!', '¡Lic. Luz!', '¡Tesis aprobada!', '¡Kerning!', '¡Diseñadora!'];
   const clones = [];
   for (let i = 0; i < 16; i++) {
     const c = document.createElement('div');
     c.className = 'clone';
     const x = rand(2, 82), y = rand(22, 70);
     c.style.left = x + '%'; c.style.top = y + '%';
-    c.innerHTML = minionSVG(false) + `<div class="say">${pick(lines)}</div>`;
+    c.innerHTML = mikuSVG({ cap: true }) + `<div class="say">${pick(lines)}</div>`;
     field.appendChild(c);
     const p = document.createElement('div');
     p.className = 'puff';
@@ -860,7 +860,7 @@ async function rest() {
   await finale();
 }
 
-if (location.hash === '#batalla') {        // atajo para probar la batalla
+if (location.hash === '#clones') { hide('#pay'); showWorld(); clonesScene(); } else if (location.hash === '#batalla') {        // atajo para probar la batalla
   hide('#pay'); showWorld();
   battleScene();
 } else if (location.hash === '#otra-vez') {
