@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#009ee3">
+<title>Pago pendiente</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&family=Fredoka:wght@400;600;700&family=Playfair+Display:ital,wght@1,600&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- ============ 1. EL AMAGUE: PANTALLA DE PAGO (parodia) ============ -->
+  <section id="pay" class="scene on">
+    <div class="mp-splash" id="mpSplash">
+      <div class="mp-logo">🤝</div>
+      <div class="mp-word">mercado pagó</div>
+      <div class="spin w"></div>
+    </div>
+    <header class="mp-head">
+      <div class="mp-brand"><span class="mp-mini">🤝</span> mercado pagó</div>
+      <div class="mp-help">Ayuda</div>
+    </header>
+    <main class="mp-main">
+      <h1 class="mp-title">Revisá tu pago</h1>
+      <div class="mp-card">
+        <div class="mp-row">
+          <div class="mp-av">🏛️</div>
+          <div>
+            <div class="mp-lbl">Le pagás a</div>
+            <div class="mp-val">Facultad de Diseño · Sede Trasnoche</div>
+          </div>
+        </div>
+        <div class="mp-sep"></div>
+        <div class="mp-lbl">Concepto</div>
+        <div class="mp-val sm">Deuda acumulada: 5 años de entregas a las 4 AM, 2.847 cafés y 1 tesis</div>
+        <div class="mp-sep"></div>
+        <div class="mp-total"><span>Total</span><span class="amt">$ 9.999.999<sup>99</sup></span></div>
+        <div class="mp-cuota">1 cuota sin interés de <b>tu salud mental</b></div>
+      </div>
+      <div class="mp-card">
+        <div class="mp-row">
+          <div class="mp-av card">💳</div>
+          <div class="grow">
+            <div class="mp-val">Crédito •••• 4343</div>
+            <div class="mp-lbl">Vence 12/43</div>
+          </div>
+          <div class="mp-chg">Cambiar</div>
+        </div>
+      </div>
+      <button class="mp-btn" id="payBtn">Pagar</button>
+      <div class="mp-secure">🔒 Tu pago está protegido</div>
+    </main>
+    <div class="mp-proc" id="mpProc">
+      <div class="spin"></div>
+      <div class="mp-proc-t">Procesando tu pago...</div>
+      <div class="mp-proc-s">No cierres esta pantalla</div>
+    </div>
+    <div class="mp-fail" id="mpFail">
+      <div class="fail-ic">!</div>
+      <div class="fail-t">Uy... no pudimos procesar tu pago</div>
+      <div class="fail-s">Motivo: la titular de la deuda <b>ya NO es estudiante</b>.</div>
+      <div class="fail-s2" id="fail2">Ahora es...<br><b>LICENCIADA</b> 🎓</div>
+    </div>
+  </section>
+
+  <!-- ============ 2. GLITCH ============ -->
+  <section id="glitch" class="scene">
+    <div class="g-text" id="gText" data-text="ERROR 404">ERROR 404</div>
+    <div class="g-sub" id="gSub">ESTUDIANTE.exe no responde</div>
+    <div class="g-bar"><i id="gBar"></i></div>
+  </section>
+
+  <!-- ============ 3. EL MUNDO ============ -->
+  <section id="world" class="scene">
+    <div id="sky" class="sky night"></div>
+    <div class="sky dawn" id="skyDawn"></div>
+    <div id="rays"></div>
+    <div id="stars"></div>
+    <div id="sun"></div>
+    <div class="hill h1"></div>
+    <div class="hill h2"></div>
+    <div id="ground"></div>
+    <div id="flowers"></div>
+
+    <div id="treeWrap">
+      <svg id="tree" viewBox="0 0 300 420" overflow="visible">
+        <defs>
+          <linearGradient id="bark" x1="0" x2="1"><stop offset="0" stop-color="#6b3f22"/><stop offset="1" stop-color="#9a6438"/></linearGradient>
+        </defs>
+        <g fill="none" stroke="url(#bark)" stroke-linecap="round">
+          <path class="tr" pathLength="1" stroke-width="26" d="M150 420 C150 370 140 330 150 250"/>
+          <path class="tr d1" pathLength="1" stroke-width="14" d="M148 300 C120 275 95 250 75 205"/>
+          <path class="tr d1" pathLength="1" stroke-width="14" d="M152 285 C180 260 210 235 232 190"/>
+          <path class="tr d2" pathLength="1" stroke-width="12" d="M150 255 C150 210 150 175 150 125"/>
+          <path class="tr d3" pathLength="1" stroke-width="7" d="M100 262 C85 240 68 238 50 245"/>
+          <path class="tr d3" pathLength="1" stroke-width="7" d="M200 245 C220 232 245 232 262 248"/>
+          <path class="tr d3" pathLength="1" stroke-width="6" d="M150 180 C130 160 118 150 108 130"/>
+          <path class="tr d3" pathLength="1" stroke-width="6" d="M150 170 C170 150 185 140 196 118"/>
+        </g>
+        <g id="canopy" stroke="rgba(255,255,255,.55)" stroke-width="4"></g>
+      </svg>
+      <div id="fruits"></div>
+    </div>
+
+    <div id="seed"></div>
+    <div id="notes"></div>
+
+    <div id="duo">
+      <div class="char minion-c" id="cMinion"><div class="bubble" id="b-minion"></div></div>
+      <div class="char miku-c" id="cMiku"><div class="bubble" id="b-miku"></div></div>
+    </div>
+
+    <div class="fin-title" id="finTitle">
+      <div class="fin-kick">¡FELICIDADES!</div>
+      <div class="fin-name" id="finName">MARÍA LUZ</div>
+      <div class="fin-ribbon">LICENCIADA EN DISEÑO 🎓</div>
+    </div>
+    <div class="fin-card" id="finCard">
+      <p>Mi amor: tantos años de entregas, trasnoches y mockups... <b>y lo lograste</b>. Estoy re orgulloso de vos. ¡Te amo! 💛</p>
+      <p class="sign">— Tu novio (y su minion)</p>
+      <div class="fin-btns"><button id="replay">↺ Otra vez</button></div>
+    </div>
+  </section>
+
+  <!-- ============ OVERLAYS ============ -->
+  <!-- Pokémon-style -->
+  <section id="ov-rpg" class="ov">
+    <div class="rpg-info">
+      <div class="rpg-name"><span id="rpgName">MARIA LUZ</span><span id="rpgLv">Nv.4</span></div>
+      <div class="hp"><span>PS</span><i><b></b></i></div>
+    </div>
+    <div class="rpg-rays"></div>
+    <div class="rpg-plat"></div>
+    <div class="rpg-sprite" id="rpgSprite">👩‍🎨</div>
+    <div class="rpg-box"><span id="rpgText"></span><span class="rpg-arrow">▼</span></div>
+  </section>
+
+  <!-- F1 -->
+  <section id="ov-f1" class="ov">
+    <div class="f1-title">🏁 GRAN PREMIO LUZCENCIADA 🏁</div>
+    <div class="lights" id="lights">
+      <div class="col"><i></i><i></i></div><div class="col"><i></i><i></i></div><div class="col"><i></i><i></i></div><div class="col"><i></i><i></i></div><div class="col"><i></i><i></i></div>
+    </div>
+    <div class="f1-go" id="f1Go">¡LIGHTS OUT AND AWAY WE GO!</div>
+    <div class="track"></div>
+    <div class="car" id="car">
+      <svg viewBox="0 0 200 60" overflow="visible">
+        <g class="speed" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M-60 24 H-10"/><path d="M-90 34 H-20"/><path d="M-50 44 H-8"/></g>
+        <rect x="4" y="18" width="8" height="24" fill="#1565e0"/><rect x="0" y="14" width="18" height="6" rx="1" fill="#ff5fa2"/>
+        <path d="M10 40 L30 30 L80 28 L95 18 L120 18 L130 28 L175 30 L190 36 L192 44 L10 46 Z" fill="#1565e0"/>
+        <path d="M32 35 L182 35" stroke="#ff5fa2" stroke-width="3"/>
+        <rect x="176" y="41" width="24" height="5" rx="1" fill="#ff5fa2"/>
+        <circle cx="108" cy="21" r="7" fill="#ffd93b"/><path d="M108 17.5 h7 v4 h-7z" fill="#222"/>
+        <path d="M92 22 Q108 8 124 22" stroke="#222" stroke-width="2.5" fill="none"/>
+        <rect x="140" y="29" width="16" height="2.4" fill="#74acdf"/><rect x="140" y="31.4" width="16" height="2.4" fill="#fff"/><rect x="140" y="33.8" width="16" height="2.4" fill="#74acdf"/>
+        <text x="58" y="43" font-size="12" font-weight="900" fill="#fff" font-family="Arial, sans-serif">43</text>
+        <circle cx="40" cy="45" r="12" fill="#151515"/><circle cx="40" cy="45" r="5" fill="#777"/>
+        <circle cx="162" cy="45" r="12" fill="#151515"/><circle cx="162" cy="45" r="5" fill="#777"/>
+      </svg>
+    </div>
+    <div class="radio" id="radio">
+      <div class="radio-h">📻 RADIO DEL EQUIPO <span class="wave"><i></i><i></i><i></i><i></i><i></i></span></div>
+      <div id="radioText"></div>
+    </div>
+  </section>
+
+  <!-- Naruto clones -->
+  <section id="ov-clones" class="ov">
+    <div class="jutsu" id="jutsu">¡JUTSU:<br>CLONES DE SOMBRA!</div>
+    <div id="cloneField"></div>
+    <div class="caption" id="ninjaCap">“Nunca retroceder: ese es mi camino ninja” 🍥<br><b>...y el tuyo fue RECIBIRTE. ¡De veras!</b></div>
+  </section>
+
+  <!-- JJK domain -->
+  <section id="ov-domain" class="ov">
+    <div class="dom-swirl-wrap"><div class="dom-swirl"></div></div>
+    <div class="dom-hand" id="domHand">🤞</div>
+    <div class="dom-kanji" id="domKanji">領域展開</div>
+    <div class="dom-titles" id="domTitles">
+      <div class="dom-sm">EXPANSIÓN DE DOMINIO</div>
+      <div class="dom-big">DISEÑO<br>INFINITO</div>
+      <div class="dom-sub" id="domSub">Dentro de este dominio, el cliente aprueba el primer boceto... <b>y paga a término.</b></div>
+    </div>
+  </section>
+
+  <!-- River + Paco -->
+  <section id="ov-river" class="ov">
+    <div class="band"></div>
+    <div class="dale" id="dale">¡DALE<br>CAMPEONA!</div>
+    <div class="pill" id="madrid">Más feliz que River en Madrid 2018 🏆</div>
+    <div class="paco" id="paco">🎤 Paco Amoroso ya está afinando para tu fiesta*<small>*no confirmado, pero ojalá 🙏</small></div>
+  </section>
+
+  <!-- Chiste de diseñadora -->
+  <section id="ov-font" class="ov">
+    <div class="ugly">
+      <span class="clip c1">🌟</span><span class="clip c2">💐</span><span class="clip c3">🎉</span><span class="clip c4">✨</span><span class="clip c5">🌈</span>
+      <div class="wordart">¡¡Felicitaciones Licenciada!!</div>
+      <div class="wa-foot">hecho en Word 2003 con Comic Sans ✨</div>
+    </div>
+    <div class="oops" id="oops"><span id="oopsText"></span></div>
+    <div class="undo" id="undo"></div>
+    <div class="elegant">
+      <div class="el-kicker">MARÍA LUZ</div>
+      <div class="el-title">Felicitaciones,<br>Licenciada.</div>
+      <div class="el-rule"></div>
+      <div class="el-sub">DISEÑO</div>
+      <div class="el-file">📄 final_FINAL_v7_ahorasi(2).pdf <b>✓ aprobado</b></div>
+    </div>
+  </section>
+
+  <div id="flash"></div>
+  <canvas id="fx"></canvas>
+
+  <section id="start" class="ov">
+    <div class="start-in">
+      <div class="start-emo">🎓</div>
+      <button id="startBtn">▶ ¡Otra vez!</button>
+    </div>
+  </section>
+
+  <button id="snd" aria-label="sonido">🔇</button>
+  <div id="hint">🔊 tocá para activar el sonido</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
