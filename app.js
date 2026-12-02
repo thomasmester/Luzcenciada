@@ -789,6 +789,189 @@ async function riverScene() {
   await wait(400);
 }
 
+// 8b. Galería: el trend del dedo (⬆️ lanza foto · ⬇️ birretes para todos)
+const CAP = `<path d="M30 23 L102 23 L102 46 Q66 55 30 46 Z" fill="#26262e"/>
+  <path d="M0 17 L66 34 L132 17 L132 20.5 L66 37.5 L0 20.5 Z" fill="#33333f"/>
+  <path d="M0 17 L66 0 L132 17 L66 34 Z" fill="#15151b"/>
+  <path d="M10 17 L66 3 L122 17" stroke="#3b3b48" stroke-width="1.5" fill="none"/>
+  <circle cx="66" cy="17" r="3.2" fill="#ffd93b"/>
+  <path d="M66 17 L113 25 L115 44" stroke="#ffd93b" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <path d="M110.5 43 L119.5 43 L121 55 L109 55 Z" fill="#ffd93b"/>`;
+// cabezas marcadas a mano: [centro x %, borde superior %, ancho de cabeza %, inclinación°]
+const GAL = [
+  { f: '01', w: 810, h: 1080, heads: [[44, 19.5, 12, 0]] },
+  { f: '02', w: 810, h: 1080, heads: [[54, 8.5, 26, -5]] },
+  { f: '03', w: 810, h: 1080, heads: [[35.5, 12, 8, 0], [76, 15.5, 11, 0]] },
+  { f: '04', w: 810, h: 1080, heads: [[30, 30, 36, -3], [73, 44.5, 36, 6], [86, 40.5, 7, 0], [74, 40.5, 6, 0]] },
+  { f: '05', w: 810, h: 1080, heads: [[40, 20, 38, -8], [70, 38, 22, 8]] },
+  { f: '06', w: 810, h: 1080, heads: [[22, 18.5, 42, -2], [79, 32, 36, 6]] },
+  { f: '07', w: 810, h: 1080, heads: [[23, 26, 17, -4], [53, 20.5, 12, 0], [74, 28.5, 15, 10]] },
+  { f: '08', w: 1080, h: 810, heads: [[37, 30, 26, -5], [62, 3, 28, 10]] },
+  { f: '09', w: 1080, h: 810, heads: [[27, 20, 22, -10], [57, 58, 7, -20]] },
+  { f: '10', w: 810, h: 1080, heads: [[48, 3, 28, 0], [9, 26, 6, 0], [18.5, 26.5, 5, 0], [85, 17.5, 13, 0], [68.5, 22, 6, 0]] },
+  { f: '11', w: 810, h: 1080, heads: [[70, 33.5, 30, 3]] },
+  { f: '12', w: 607, h: 1080, heads: [[23.5, 19, 13, 0], [54.5, 8, 13, 0], [74.5, 22, 14, 3]] },
+];
+GAL.forEach(g => { const im = new Image(); g.src = `fotos/${g.f}.jpg`; g.pre = im; });
+function catSVG() {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 112">
+  <g class="body">
+    <path d="M78 98 C100 94 102 70 89 60" stroke="#8a7f74" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <ellipse cx="50" cy="86" rx="30" ry="24" fill="#9a8f84"/>
+    <path d="M28 76 Q34 80 30 88 M72 76 Q66 80 70 88" stroke="#6b6158" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="50" cy="92" rx="16" ry="14" fill="#ece4d9"/>
+    <ellipse cx="37" cy="108" rx="9" ry="4.5" fill="#9a8f84"/><ellipse cx="63" cy="108" rx="9" ry="4.5" fill="#9a8f84"/>
+    <ellipse cx="34" cy="82" rx="6.5" ry="9" fill="#8c8177"/>
+    <path d="M27 36 L28 11 L46 26 Z" fill="#9a8f84"/><path d="M73 36 L72 11 L54 26 Z" fill="#9a8f84"/>
+    <path d="M31 31 L32 18 L41 26 Z" fill="#f2a7b6"/><path d="M69 31 L68 18 L59 26 Z" fill="#f2a7b6"/>
+    <circle cx="50" cy="47" r="26" fill="#9a8f84"/>
+    <path d="M44 23 L46 31 M50 22 L50 31 M56 23 L54 31" stroke="#5f554c" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M24.5 46 L31 47.5 M25 53 L31 52 M75.5 46 L69 47.5 M75 53 L69 52" stroke="#5f554c" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="50" cy="58" rx="10" ry="7" fill="#ece4d9"/>
+    <ellipse cx="40" cy="46" rx="5.2" ry="6.2" fill="#c7d65a"/><ellipse cx="60" cy="46" rx="5.2" ry="6.2" fill="#c7d65a"/>
+    <ellipse cx="40" cy="47" rx="2" ry="4.6" fill="#111"/><ellipse cx="60" cy="47" rx="2" ry="4.6" fill="#111"/>
+    <circle cx="41.6" cy="43.6" r="1.4" fill="#fff"/><circle cx="61.6" cy="43.6" r="1.4" fill="#fff"/>
+    <path d="M47 55 L53 55 L50 58.4 Z" fill="#f08aa0"/>
+    <path d="M50 58.4 Q47.5 62.5 44.5 60.5 M50 58.4 Q52.5 62.5 55.5 60.5" stroke="#3a322c" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    <path d="M36 57 L18 54 M36 60 L19 62 M64 57 L82 54 M64 60 L81 62" stroke="#f4efe8" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(25 5) scale(.38)">${CAP}</g>
+  </g>
+  <g class="paw">
+    <path d="M72 84 C81 74 85 62 85 52" stroke="#9a8f84" stroke-width="11" stroke-linecap="round" fill="none"/>
+    <circle cx="85" cy="48" r="7.5" fill="#9a8f84"/>
+    <path d="M85 42 L85 31" stroke="#9a8f84" stroke-width="5.5" stroke-linecap="round"/>
+    <ellipse cx="85" cy="51" rx="3" ry="2.4" fill="#f2a7b6"/>
+  </g>
+  </svg>`;
+}
+$('#gCat').insertAdjacentHTML('afterbegin', catSVG());
+
+function photoEl(g, capped) {
+  const el = document.createElement('div');
+  el.className = 'gph';
+  el.style.setProperty('--r', rand(-6, 6).toFixed(1) + 'deg');
+  el.innerHTML = `<div class="gph-in" style="--a:${(g.w / g.h).toFixed(4)}"><img src="${g.src}" alt="" draggable="false">${
+    g.heads.map(([x, t, w, r], i) => `<svg class="cap${capped ? ' set' : ''}" viewBox="0 0 132 55" style="left:${x}%;top:${t}%;width:${(w * 1.32).toFixed(2)}%;--cr:${r}deg;--d:${(i * 0.09).toFixed(2)}s">${CAP}</svg>`).join('')}</div>`;
+  return el;
+}
+const gal = { idx: -1, cur: null, capped: false, live: false, last: 0, done: null };
+async function catSay(t, ms = 0) {
+  const b = $('#gCatSay');
+  b.textContent = t; b.classList.add('on'); sfx.blip();
+  if (ms) { await wait(ms); b.classList.remove('on'); await wait(200); }
+}
+function galLaunch() {
+  if (gal.idx >= GAL.length - 1) return;
+  const stg = $('#galStage');
+  if (gal.cur) {
+    const old = gal.cur;
+    old.style.setProperty('--px', rand(-30, 30).toFixed(1) + 'cqw');
+    old.style.setProperty('--py', rand(-6, 10).toFixed(1) + 'cqh');
+    old.style.setProperty('--r2', rand(-18, 18).toFixed(1) + 'deg');
+    old.classList.add('pile');
+    const piles = [...stg.querySelectorAll('.gph.pile')];
+    piles.slice(0, Math.max(0, piles.length - 3)).forEach(p => { p.classList.add('gone'); setTimeout(() => p.remove(), 600); });
+  }
+  gal.idx++;
+  const el = photoEl(GAL[gal.idx], false);
+  stg.appendChild(el);
+  void el.offsetWidth;
+  el.classList.add('in');
+  gal.cur = el; gal.capped = false;
+  $('#galCount').textContent = `${gal.idx + 1} / ${GAL.length}`;
+  sfx.whoosh(); tone(150, now(), 0.15, 'sine', 0.6, sfxBus, 40);
+}
+function galCap() {
+  if (!gal.cur || gal.capped) return;
+  gal.capped = true;
+  const caps = [...gal.cur.querySelectorAll('.cap')];
+  caps.forEach((c, i) => { c.classList.add('on'); setTimeout(sfx.pop, 120 + i * 90); });
+  setTimeout(sfx.sparkle, 200);
+  if (gal.idx === GAL.length - 1) setTimeout(() => gal.done && gal.done(), 1500);
+}
+function galStep(kind) {
+  if (kind === 'tap') kind = gal.cur && !gal.capped ? 'down' : 'up';
+  if (kind === 'up') galLaunch(); else galCap();
+}
+function galInput(kind) {
+  if (!gal.live) return;
+  gal.last = Date.now();
+  $('#galFinger').classList.remove('on');
+  galStep(kind);
+}
+{
+  const ov = $('#ov-gal');
+  let anchor = null, dir = null, moved = false, wheelT = 0;
+  const TH = () => Math.max(24, H * 0.035);
+  ov.addEventListener('pointerdown', e => { anchor = e.clientY; dir = null; moved = false; });
+  ov.addEventListener('pointermove', e => {
+    if (anchor === null) return;
+    const dy = e.clientY - anchor;
+    if (dy < -TH() && dir !== 'up') { dir = 'up'; anchor = e.clientY; moved = true; galInput('up'); }
+    else if (dy > TH() && dir !== 'down') { dir = 'down'; anchor = e.clientY; moved = true; galInput('down'); }
+    else if ((dir === 'up' && e.clientY < anchor) || (dir === 'down' && e.clientY > anchor)) anchor = e.clientY;
+  });
+  const end = () => { if (anchor !== null && !moved) galInput('tap'); anchor = null; };
+  ov.addEventListener('pointerup', end);
+  ov.addEventListener('pointercancel', () => { anchor = null; });
+  ov.addEventListener('wheel', e => {
+    e.preventDefault();
+    if (Date.now() - wheelT < 380 || Math.abs(e.deltaY) < 8) return;
+    wheelT = Date.now(); galInput(e.deltaY < 0 ? 'up' : 'down');
+  }, { passive: false });
+  window.addEventListener('keydown', e => {
+    if (!ov.classList.contains('on')) return;
+    if (e.key === 'ArrowUp') { e.preventDefault(); galInput('up'); }
+    if (e.key === 'ArrowDown') { e.preventDefault(); galInput('down'); }
+  });
+}
+async function galleryScene() {
+  const BEAT2 = 909;
+  show('#ov-gal');
+  await wait(400);
+  $('#gCat').classList.add('on');
+  await wait(700);
+  await catSay('¡Miau! Te enseño el trend 😼', 1900);
+  $('#galFinger').classList.add('on');
+  catSay('Mové el dedo así, al ritmo ☝️');
+  await wait(BEAT2 * 2);
+  galStep('up'); await wait(BEAT2 / 2);
+  galStep('down'); await wait(BEAT2 * 1.5);
+  galStep('up'); await wait(BEAT2 / 2);
+  galStep('down'); await wait(BEAT2 * 1.2);
+  await catSay('¡Ahora vos! ⬆️ foto · ⬇️ birrete', 0);
+  const finished = new Promise(res => { gal.done = res; });
+  gal.live = true; gal.last = Date.now();
+  // si no mueve el dedo, el gatito sigue solo al ritmo
+  const auto = setInterval(() => {
+    if (Date.now() - gal.last > 5500) { galStep(gal.cur && !gal.capped ? 'down' : 'up'); gal.last = Date.now() - 5500 + BEAT2 / 2; }
+  }, 150);
+  await finished;
+  clearInterval(auto);
+  gal.live = false;
+  $('#galFinger').classList.remove('on');
+  $('#galHint').classList.remove('on');
+  // collage final
+  await wait(600);
+  $$('#galStage .gph').forEach(p => p.classList.add('gone'));
+  const grid = $('#galGrid');
+  grid.innerHTML = '';
+  GAL.forEach((g, i) => { const el = photoEl(g, true); el.style.setProperty('--d', (i * 0.06).toFixed(2) + 's'); el.classList.add('in'); grid.appendChild(el); });
+  void grid.offsetWidth;
+  grid.classList.add('on');
+  $('#galCount').textContent = '¡12 / 12 licenciados!';
+  sfx.fanfare(); confetti(120, PARTY);
+  $('#gCat').classList.remove('on');
+  $('#gCatSay').classList.remove('on');
+  await wait(1600);
+  const nx = $('#galNext');
+  nx.classList.add('on');
+  await new Promise(res => nx.addEventListener('click', e => { e.stopPropagation(); sfx.sel(); res(); }, { once: true }));
+  nx.classList.remove('on');
+  hide('#ov-gal');
+  await wait(500);
+}
+
 // 9. Chiste de diseñadora: Comic Sans -> Ctrl+Z
 async function fontScene() {
   const o = $('#ov-font');
@@ -860,11 +1043,12 @@ async function rest() {
   await clonesScene();
   await domainScene();
   await riverScene();
+  await galleryScene();
   await fontScene();
   await finale();
 }
 
-if (location.hash === '#final') { hide('#pay'); showWorld(); (async () => { await fontScene(); await finale(); })(); } else if (location.hash === '#clones') { hide('#pay'); showWorld(); clonesScene(); } else if (location.hash === '#batalla') {        // atajo para probar la batalla
+if (location.hash === '#galeria') { hide('#pay'); showWorld(); galleryScene(); } else if (location.hash === '#final') { hide('#pay'); showWorld(); (async () => { await fontScene(); await finale(); })(); } else if (location.hash === '#clones') { hide('#pay'); showWorld(); clonesScene(); } else if (location.hash === '#batalla') {        // atajo para probar la batalla
   hide('#pay'); showWorld();
   battleScene();
 } else if (location.hash === '#otra-vez') {
