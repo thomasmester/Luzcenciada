@@ -1037,28 +1037,33 @@ $('#replay').addEventListener('click', e => {
 /* =====================================================
    RUN
    ===================================================== */
-async function rest() {
+// Secciones navegables por link: .../Luzcenciada/#nombre (arranca ahí y sigue hasta el final)
+const SECTIONS = [
+  ['batalla', battleScene], ['clones', clonesScene], ['dominio', domainScene], ['river', riverScene],
+  ['galeria', galleryScene], ['licenciada', fontScene], ['final', finale],
+];
+function capMiku() {
+  const old = $('#cMiku svg');
+  old.insertAdjacentHTML('afterend', mikuSVG({ cap: true }));
+  old.remove();
+}
+async function rest(from = 0) {
   showWorld();
-  await battleScene();
-  await clonesScene();
-  await domainScene();
-  await riverScene();
-  await galleryScene();
-  await fontScene();
-  await finale();
+  if (from > 0) capMiku();           // si se saltea la batalla, Miku ya viene con birrete
+  for (const [, scene] of SECTIONS.slice(from)) await scene();
 }
 
-if (location.hash === '#galeria') { hide('#pay'); showWorld(); galleryScene(); } else if (location.hash === '#final') { hide('#pay'); showWorld(); (async () => { await fontScene(); await finale(); })(); } else if (location.hash === '#clones') { hide('#pay'); showWorld(); clonesScene(); } else if (location.hash === '#batalla') {        // atajo para probar la batalla
-  hide('#pay'); showWorld();
-  battleScene();
-} else if (location.hash === '#otra-vez') {
+const hash = location.hash.slice(1);
+const startIdx = SECTIONS.findIndex(([n]) => n === hash);
+if (hash === 'otra-vez' || startIdx >= 0) {
   history.replaceState(null, '', location.pathname);
   hide('#pay');
+  if (hash !== 'otra-vez') $('#startBtn').textContent = '▶ Empezar';
   show('#start');
   $('#startBtn').addEventListener('click', () => {
     initAudio();
     hide('#start');
-    rest();
+    rest(Math.max(0, startIdx));
   }, { once: true });
 } else {
   (async () => {
