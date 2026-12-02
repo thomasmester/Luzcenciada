@@ -127,6 +127,17 @@ button{font:inherit;cursor:pointer}
 .bubble::after{content:"";position:absolute;top:99%;left:4cqw;border:2cqw solid transparent;border-top-color:#fff}
 .bubble.on{transform:scale(1)}
 
+.fcat{position:absolute;bottom:17.5cqh;width:23cqw;z-index:5;transform:translateY(45cqh);transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+.fcat-l{left:1cqw}
+.fcat-r{right:1cqw;transition-delay:.25s}
+.fcat.on{transform:none}
+.fcat svg{display:block;width:100%;height:auto;overflow:visible}
+.fcat .ctail{transform-box:view-box;transform-origin:72px 98px;animation:ctail 1.6s ease-in-out infinite alternate}
+@keyframes ctail{from{transform:rotate(-8deg)}to{transform:rotate(10deg)}}
+.fcat .cbody{transform-box:view-box;transform-origin:50px 110px;animation:catbob 1.8s ease-in-out infinite}
+@keyframes catbob{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.97)}}
+.fcat .ceyes{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+.fcat-r .ceyes{animation-delay:1.3s}
 .fin-title{position:absolute;top:8.5cqh;left:0;right:0;text-align:center;z-index:8;pointer-events:none;opacity:0;transform:translateY(-6cqh);transition:opacity .8s,transform .8s cubic-bezier(.3,1.5,.5,1)}
 .finale .fin-title{opacity:1;transform:none}
 .fin-kick{font-family:'Bangers',cursive;font-size:8cqw;letter-spacing:.4cqw;color:#fff;text-shadow:0 .7cqw 0 #e0457b}
@@ -274,21 +285,17 @@ button{font:inherit;cursor:pointer}
 .gal-grid .gph{position:relative;padding:.8cqw .8cqw 2.6cqw;transform:scale(0) rotate(var(--r));transition:transform .45s cubic-bezier(.3,1.6,.5,1) var(--d)}
 .gal-grid.on .gph{transform:scale(1) rotate(var(--r))}
 .gal-grid .gph-in{width:min(20cqw,calc(17cqh * var(--a)))}
-.gal-finger{position:absolute;right:10cqw;top:56cqh;font-size:15cqw;z-index:5;opacity:0;transition:opacity .4s;pointer-events:none;filter:drop-shadow(0 1cqw 1cqw rgba(0,0,0,.25))}
-.gal-finger.on{opacity:1;animation:fing .909s ease-in-out infinite}
-@keyframes fing{0%,100%{transform:translateY(0)}50%{transform:translateY(-9cqh)}}
-.gal-hint{position:absolute;right:4cqw;bottom:4cqh;z-index:5;background:rgba(255,255,255,.92);color:#2a1b5c;font-weight:600;font-size:3.6cqw;line-height:1.45;padding:2cqw 3.5cqw;border-radius:3cqw;box-shadow:0 1cqw 0 rgba(42,27,92,.2);opacity:0;transition:opacity .4s;pointer-events:none}
-.gal-hint.on{opacity:1}
-.gcat{position:absolute;left:2cqw;bottom:1cqh;width:34cqw;z-index:6;transform:translateY(120%);transition:transform .6s cubic-bezier(.3,1.4,.5,1);pointer-events:none}
-.gcat.on{transform:none}
-.gcat svg{display:block;width:100%;height:auto;overflow:visible}
-.gcat .paw{transform-box:view-box;animation:flick .909s ease-in-out infinite}
-@keyframes flick{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.gcat .body{transform-box:view-box;transform-origin:50px 110px;animation:catbob .909s ease-in-out infinite}
-@keyframes catbob{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.97)}}
-.gcat-say{position:absolute;left:84%;bottom:62%;width:max-content;max-width:58cqw;background:#fff;color:#2a1b5c;border-radius:4cqw;padding:2.2cqw 3.4cqw;font-weight:700;font-size:4.2cqw;line-height:1.25;box-shadow:0 1cqw 0 rgba(42,27,92,.2);transform:scale(0);transform-origin:0 100%;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
-.gcat-say::after{content:"";position:absolute;top:99%;left:3cqw;border:2cqw solid transparent;border-top-color:#fff}
-.gcat-say.on{transform:scale(1)}
+.gal-tap{position:absolute;left:0;right:0;bottom:5cqh;display:flex;flex-direction:column;align-items:center;gap:2.4cqw;z-index:6;pointer-events:none;opacity:0;transition:opacity .4s}
+.gal-tap.on{opacity:1}
+.gal-ripple{position:relative;width:17cqw;height:17cqw;display:grid;place-items:center;font-size:10cqw}
+.gal-ripple::before,.gal-ripple::after{content:"";position:absolute;inset:0;border-radius:50%;border:.8cqw solid #fff;animation:ripple 1.2s ease-out infinite}
+.gal-ripple::after{animation-delay:.6s}
+@keyframes ripple{from{transform:scale(.4);opacity:1}to{transform:scale(1.7);opacity:0}}
+.gal-ripple span{display:block;animation:tapf .6s ease-in-out infinite alternate;filter:drop-shadow(0 1cqw 1cqw rgba(0,0,0,.25))}
+@keyframes tapf{from{transform:translateY(0)}to{transform:translateY(2cqw) scale(.9)}}
+.gal-tap-t{background:#2a1b5c;color:#fff;font-weight:700;font-size:4.6cqw;padding:2.2cqw 5.5cqw;border-radius:6cqw;box-shadow:0 1cqw 0 rgba(0,0,0,.2)}
+.gal-tap-t.bump{animation:bump .3s cubic-bezier(.3,1.8,.5,1)}
+@keyframes bump{from{transform:scale(.7)}to{transform:scale(1)}}
 .gal-next{position:absolute;left:50%;bottom:4cqh;z-index:7;transform:translateX(-50%) scale(0);border:0;border-radius:8cqw;background:#ff5fa2;color:#fff;font-weight:700;font-size:4.6cqw;padding:3cqw 9cqw;box-shadow:0 1.2cqw 0 #c23a78;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .gal-next.on{transform:translateX(-50%) scale(1)}
 .gal-next:active{box-shadow:none;margin-bottom:-1.2cqw}

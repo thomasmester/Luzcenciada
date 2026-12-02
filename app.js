@@ -813,39 +813,6 @@ const GAL = [
   { f: '12', w: 607, h: 1080, heads: [[23.5, 19, 13, 0], [54.5, 8, 13, 0], [74.5, 22, 14, 3]] },
 ];
 GAL.forEach(g => { const im = new Image(); g.src = `fotos/${g.f}.jpg`; g.pre = im; });
-function catSVG() {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 112">
-  <g class="body">
-    <path d="M78 98 C100 94 102 70 89 60" stroke="#8a7f74" stroke-width="7" fill="none" stroke-linecap="round"/>
-    <ellipse cx="50" cy="86" rx="30" ry="24" fill="#9a8f84"/>
-    <path d="M28 76 Q34 80 30 88 M72 76 Q66 80 70 88" stroke="#6b6158" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-    <ellipse cx="50" cy="92" rx="16" ry="14" fill="#ece4d9"/>
-    <ellipse cx="37" cy="108" rx="9" ry="4.5" fill="#9a8f84"/><ellipse cx="63" cy="108" rx="9" ry="4.5" fill="#9a8f84"/>
-    <ellipse cx="34" cy="82" rx="6.5" ry="9" fill="#8c8177"/>
-    <path d="M27 36 L28 11 L46 26 Z" fill="#9a8f84"/><path d="M73 36 L72 11 L54 26 Z" fill="#9a8f84"/>
-    <path d="M31 31 L32 18 L41 26 Z" fill="#f2a7b6"/><path d="M69 31 L68 18 L59 26 Z" fill="#f2a7b6"/>
-    <circle cx="50" cy="47" r="26" fill="#9a8f84"/>
-    <path d="M44 23 L46 31 M50 22 L50 31 M56 23 L54 31" stroke="#5f554c" stroke-width="2.4" stroke-linecap="round"/>
-    <path d="M24.5 46 L31 47.5 M25 53 L31 52 M75.5 46 L69 47.5 M75 53 L69 52" stroke="#5f554c" stroke-width="2" stroke-linecap="round"/>
-    <ellipse cx="50" cy="58" rx="10" ry="7" fill="#ece4d9"/>
-    <ellipse cx="40" cy="46" rx="5.2" ry="6.2" fill="#c7d65a"/><ellipse cx="60" cy="46" rx="5.2" ry="6.2" fill="#c7d65a"/>
-    <ellipse cx="40" cy="47" rx="2" ry="4.6" fill="#111"/><ellipse cx="60" cy="47" rx="2" ry="4.6" fill="#111"/>
-    <circle cx="41.6" cy="43.6" r="1.4" fill="#fff"/><circle cx="61.6" cy="43.6" r="1.4" fill="#fff"/>
-    <path d="M47 55 L53 55 L50 58.4 Z" fill="#f08aa0"/>
-    <path d="M50 58.4 Q47.5 62.5 44.5 60.5 M50 58.4 Q52.5 62.5 55.5 60.5" stroke="#3a322c" stroke-width="1.3" fill="none" stroke-linecap="round"/>
-    <path d="M36 57 L18 54 M36 60 L19 62 M64 57 L82 54 M64 60 L81 62" stroke="#f4efe8" stroke-width="1" stroke-linecap="round"/>
-    <g transform="translate(25 5) scale(.38)">${CAP}</g>
-  </g>
-  <g class="paw">
-    <path d="M72 84 C81 74 85 62 85 52" stroke="#9a8f84" stroke-width="11" stroke-linecap="round" fill="none"/>
-    <circle cx="85" cy="48" r="7.5" fill="#9a8f84"/>
-    <path d="M85 42 L85 31" stroke="#9a8f84" stroke-width="5.5" stroke-linecap="round"/>
-    <ellipse cx="85" cy="51" rx="3" ry="2.4" fill="#f2a7b6"/>
-  </g>
-  </svg>`;
-}
-$('#gCat').insertAdjacentHTML('afterbegin', catSVG());
-
 function photoEl(g, capped) {
   const el = document.createElement('div');
   el.className = 'gph';
@@ -855,11 +822,6 @@ function photoEl(g, capped) {
   return el;
 }
 const gal = { idx: -1, cur: null, capped: false, live: false, last: 0, done: null };
-async function catSay(t, ms = 0) {
-  const b = $('#gCatSay');
-  b.textContent = t; b.classList.add('on'); sfx.blip();
-  if (ms) { await wait(ms); b.classList.remove('on'); await wait(200); }
-}
 function galLaunch() {
   if (gal.idx >= GAL.length - 1) return;
   const stg = $('#galStage');
@@ -889,14 +851,21 @@ function galCap() {
   setTimeout(sfx.sparkle, 200);
   if (gal.idx === GAL.length - 1) setTimeout(() => gal.done && gal.done(), 1500);
 }
+function galTapHint() {
+  const t = $('#galTapT');
+  if (gal.idx >= GAL.length - 1 && gal.capped) { $('#galTap').classList.remove('on'); return; }
+  t.textContent = gal.cur && !gal.capped ? '¡Tocá para ponerles birrete! 🎓'
+    : gal.idx < 0 ? 'Tocá la pantalla para lanzar la foto 📸' : 'Tocá para lanzar la próxima 📸';
+  t.classList.remove('bump'); void t.offsetWidth; t.classList.add('bump');
+}
 function galStep(kind) {
   if (kind === 'tap') kind = gal.cur && !gal.capped ? 'down' : 'up';
   if (kind === 'up') galLaunch(); else galCap();
+  galTapHint();
 }
 function galInput(kind) {
   if (!gal.live) return;
   gal.last = Date.now();
-  $('#galFinger').classList.remove('on');
   galStep(kind);
 }
 {
@@ -926,31 +895,20 @@ function galInput(kind) {
   });
 }
 async function galleryScene() {
-  const BEAT2 = 909;
   show('#ov-gal');
-  await wait(400);
-  $('#gCat').classList.add('on');
   await wait(700);
-  await catSay('¡Miau! Te enseño el trend 😼', 1900);
-  $('#galFinger').classList.add('on');
-  catSay('Mové el dedo así, al ritmo ☝️');
-  await wait(BEAT2 * 2);
-  galStep('up'); await wait(BEAT2 / 2);
-  galStep('down'); await wait(BEAT2 * 1.5);
-  galStep('up'); await wait(BEAT2 / 2);
-  galStep('down'); await wait(BEAT2 * 1.2);
-  await catSay('¡Ahora vos! ⬆️ foto · ⬇️ birrete', 0);
+  galTapHint();
+  $('#galTap').classList.add('on');
   const finished = new Promise(res => { gal.done = res; });
   gal.live = true; gal.last = Date.now();
-  // si no mueve el dedo, el gatito sigue solo al ritmo
+  // si no toca por un rato, sigue solo
   const auto = setInterval(() => {
-    if (Date.now() - gal.last > 5500) { galStep(gal.cur && !gal.capped ? 'down' : 'up'); gal.last = Date.now() - 5500 + BEAT2 / 2; }
+    if (Date.now() - gal.last > 8000) { galStep('tap'); gal.last = Date.now() - 8000 + 700; }
   }, 150);
   await finished;
   clearInterval(auto);
   gal.live = false;
-  $('#galFinger').classList.remove('on');
-  $('#galHint').classList.remove('on');
+  $('#galTap').classList.remove('on');
   // collage final
   await wait(600);
   $$('#galStage .gph').forEach(p => p.classList.add('gone'));
@@ -961,8 +919,6 @@ async function galleryScene() {
   grid.classList.add('on');
   $('#galCount').textContent = '¡12 / 12 licenciados!';
   sfx.fanfare(); confetti(120, PARTY);
-  $('#gCat').classList.remove('on');
-  $('#gCatSay').classList.remove('on');
   await wait(1600);
   const nx = $('#galNext');
   nx.classList.add('on');
@@ -998,6 +954,64 @@ async function fontScene() {
   await wait(500);
 }
 
+// Gatitos del final: gris peludo y negro de pelo corto, los dos con ojos verdes
+function eyesSVG(cx1, cx2, cy, iris, pupil) {
+  return `<g class="ceyes">
+    <ellipse cx="${cx1}" cy="${cy}" rx="5.6" ry="6.6" fill="${iris}"/><ellipse cx="${cx2}" cy="${cy}" rx="5.6" ry="6.6" fill="${iris}"/>
+    <ellipse cx="${cx1}" cy="${cy + 1}" rx="1.9" ry="4.8" fill="${pupil}"/><ellipse cx="${cx2}" cy="${cy + 1}" rx="1.9" ry="4.8" fill="${pupil}"/>
+    <circle cx="${cx1 + 1.8}" cy="${cy - 2.6}" r="1.5" fill="#fff"/><circle cx="${cx2 + 1.8}" cy="${cy - 2.6}" r="1.5" fill="#fff"/>
+  </g>`;
+}
+function fluffyGraySVG() {
+  const F = '#a4a7ad', D = '#868a91', L = '#dcdee2';
+  const fluff = (pts, c) => pts.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 112">
+  <g class="ctail">
+    <path d="M72 98 C96 96 102 70 88 58" stroke="${D}" stroke-width="19" fill="none" stroke-linecap="round"/>
+    <path d="M72 98 C94 95 99 72 88 60" stroke="${F}" stroke-width="12" fill="none" stroke-linecap="round"/>
+    ${fluff([[90, 58, 9], [97, 70, 8], [95, 84, 8]], F)}
+  </g>
+  <g class="cbody">
+    ${fluff([[50, 84, 29], [24, 80, 11], [25, 95, 11], [76, 80, 11], [75, 95, 11], [38, 105, 10], [62, 105, 10]], F)}
+    ${fluff([[50, 76, 15], [39, 71, 10], [61, 71, 10], [50, 89, 12], [44, 98, 8], [56, 98, 8]], L)}
+    ${fluff([[39, 107, 7], [61, 107, 7]], L)}
+    <path d="M27 32 L25 7 L46 22 Z" fill="${F}"/><path d="M73 32 L75 7 L54 22 Z" fill="${F}"/>
+    <path d="M31 28 L30 14 L41 23 Z" fill="#e9b5c1"/><path d="M69 28 L70 14 L59 23 Z" fill="#e9b5c1"/>
+    <path d="M33 22 L31 15 M36 24 L35 17 M67 22 L69 15 M64 24 L65 17" stroke="${L}" stroke-width="1.6" stroke-linecap="round"/>
+    ${fluff([[50, 44, 25], [27, 50, 10], [73, 50, 10], [31, 61, 9], [69, 61, 9], [40, 23, 8], [50, 20, 8], [60, 23, 8]], F)}
+    ${fluff([[50, 58, 9], [44, 61, 7], [56, 61, 7]], L)}
+    <path d="M42 24 L45 31 M50 22 L50 30 M58 24 L55 31" stroke="${D}" stroke-width="2.2" stroke-linecap="round"/>
+    ${eyesSVG(40, 60, 45, '#5cc95a', '#14301a')}
+    <path d="M47 53 L53 53 L50 56.4 Z" fill="#f08aa0"/>
+    <path d="M50 56.4 Q47.5 60.5 44.5 58.5 M50 56.4 Q52.5 60.5 55.5 58.5" stroke="#4a4248" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    <path d="M38 56 L18 52 M38 59 L19 61 M62 56 L82 52 M62 59 L81 61" stroke="#f6f6f8" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  </svg>`;
+}
+function blackShortSVG() {
+  const B = '#1d1d24', S = '#34343f';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 112">
+  <g class="ctail">
+    <path d="M72 100 C92 99 96 78 88 64 C86 59 90 55 93 59" stroke="${B}" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+  </g>
+  <g class="cbody">
+    <ellipse cx="50" cy="87" rx="23" ry="22" fill="${B}"/>
+    <path d="M33 80 Q36 70 46 68" stroke="${S}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <ellipse cx="40" cy="107" rx="7.5" ry="4.2" fill="#26262e"/><ellipse cx="60" cy="107" rx="7.5" ry="4.2" fill="#26262e"/>
+    <path d="M30 37 L28 11 L47 27 Z" fill="${B}"/><path d="M70 37 L72 11 L53 27 Z" fill="${B}"/>
+    <path d="M33 32 L32 18 L42 27 Z" fill="#4a3239"/><path d="M67 32 L68 18 L58 27 Z" fill="#4a3239"/>
+    <circle cx="50" cy="47" r="22" fill="${B}"/>
+    <path d="M38 30 Q50 25 62 30" stroke="${S}" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    ${eyesSVG(40.5, 59.5, 46, '#8ee04e', '#0b1a06')}
+    <path d="M47.6 55 L52.4 55 L50 57.8 Z" fill="#e88aa0"/>
+    <path d="M50 57.8 Q48 61 45.5 59.5 M50 57.8 Q52 61 54.5 59.5" stroke="#5a5a66" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    <path d="M38 57 L20 54 M38 60 L21 63 M62 57 L80 54 M62 60 L79 63" stroke="#8b8b96" stroke-width=".9" stroke-linecap="round"/>
+  </g>
+  </svg>`;
+}
+$('#catGris').innerHTML = fluffyGraySVG();
+$('#catNegro').innerHTML = blackShortSVG();
+
 // 10. Final
 async function finale() {
   const duo = $('#duo');
@@ -1006,6 +1020,7 @@ async function finale() {
   duo.style.transition = 'transform 3s linear';
   duo.style.transform = 'translateX(26cqw)';
   setTimeout(() => { duo.classList.remove('walk'); duo.classList.add('wave'); }, 3000);
+  setTimeout(() => { $('#catGris').classList.add('on'); $('#catNegro').classList.add('on'); sfx.pop(); }, 3300);
   $('#cMiku').classList.add('sing');
   sfx.fanfare();
   confetti(120, PARTY);

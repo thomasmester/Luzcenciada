@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&family=Fredoka:wght@400;600;700&family=Playfair+Display:ital,wght@1,600&family=Press+Start+2P&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1796177331">
+<link rel="stylesheet" href="style.css?v=1796177667">
 </head>
 <body>
 <div id="stage">
@@ -91,6 +91,9 @@
       <div class="char minion-c" id="cMinion"><div class="bubble" id="b-minion"></div></div>
       <div class="char miku-c" id="cMiku"><div class="bubble" id="b-miku"></div></div>
     </div>
+
+    <div class="fcat fcat-l" id="catGris"></div>
+    <div class="fcat fcat-r" id="catNegro"></div>
 
     <div class="fin-title" id="finTitle">
       <div class="fin-kick">¡FELICIDADES!</div>
@@ -178,9 +181,7 @@
     <div class="gal-count" id="galCount">0 / 12</div>
     <div class="gal-stage" id="galStage"></div>
     <div class="gal-grid" id="galGrid"></div>
-    <div class="gal-finger" id="galFinger">☝️</div>
-    <div class="gal-hint" id="galHint">⬆️ lanza la foto<br>⬇️ birretes para todos</div>
-    <div class="gcat" id="gCat"><div class="gcat-say" id="gCatSay"></div></div>
+    <div class="gal-tap" id="galTap"><div class="gal-ripple"><span>👆</span></div><div class="gal-tap-t" id="galTapT">Tocá la pantalla</div></div>
     <button class="gal-next" id="galNext">Continuar →</button>
   </section>
 
@@ -216,6 +217,6 @@
   <button id="snd" aria-label="sonido">🔇</button>
   <div id="hint">🔊 tocá para activar el sonido</div>
 </div>
-<script src="app.js?v=1796177331"></script>
+<script src="app.js?v=1796177667"></script>
 </body>
 </html>
