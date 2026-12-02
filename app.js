@@ -1013,8 +1013,16 @@ $('#catGris').innerHTML = fluffyGraySVG();
 $('#catNegro').innerHTML = blackShortSVG();
 
 // 10. Final
+// que el dúo y los gatitos queden parados arriba de la tarjeta, en cualquier pantalla
+function liftAboveCard() {
+  const world = $('#world'), card = $('#finCard');
+  const b = Math.max(world.clientHeight - card.offsetTop + world.clientHeight * 0.012, world.clientHeight * 0.175);
+  ['#duo', '#catGris', '#catNegro'].forEach(sel => { $(sel).style.bottom = b + 'px'; });
+}
 async function finale() {
   const duo = $('#duo');
+  liftAboveCard();
+  window.addEventListener('resize', liftAboveCard);
   $('#world').classList.add('finale');
   duo.classList.add('walk');
   duo.style.transition = 'transform 3s linear';
